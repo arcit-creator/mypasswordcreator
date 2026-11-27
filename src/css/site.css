@@ -793,6 +793,13 @@ ol.steps li { padding-left: 4px; }
 .footer-support { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px !important; }
 .footer-support a { white-space: nowrap; }
 .footer-support .cup { flex: none; color: var(--accent); margin-top: 1px; }
+.footer-badge { margin-left: auto; text-align: right; max-width: 286px; }
+.footer-badge a { display: inline-block; line-height: 0; }
+.footer-badge img { max-width: 100%; height: auto; }
+.footer-badge p { margin: 6px 0 0; }
+@media (max-width: 720px) {
+  .footer-badge { margin-left: 0; text-align: left; }
+}
 
 /* ---------- Bulk generator ---------- */
 .bulk-who { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 20px; align-items: start; }
