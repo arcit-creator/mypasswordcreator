@@ -796,7 +796,7 @@ ol.steps li { padding-left: 4px; }
 .footer-badge { margin-left: auto; text-align: right; max-width: 286px; }
 .footer-badge a { display: inline-block; line-height: 0; }
 .footer-badge img { max-width: 100%; height: auto; }
-.footer-badge p { margin: 6px 0 0; }
+.footer-badge p { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.35; }
 @media (max-width: 720px) {
   .footer-badge { margin-left: 0; text-align: left; }
 }
