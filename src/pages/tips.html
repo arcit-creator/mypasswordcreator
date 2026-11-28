@@ -83,13 +83,8 @@
     <details>
       <summary>Is it safe to create a password on a website?</summary>
       <div class="answer">
-        <p>It's a fair question, and you shouldn't have to take our word for it. On this site:</p>
-        <ul>
-          <li>Passwords are made by code running in your browser. Open your browser's developer tools, go to the Network tab, and generate a few: no request is made.</li>
-          <li>After your first visit, the whole site works with your internet turned off, except the breach check, which has to ask Have I Been Pwned. Try it: turn on airplane mode and reload.</li>
-          <li>There are no cookies, no ads, and no analytics or tracking scripts.</li>
-          <li>The site sends a strict Content Security Policy, so the browser blocks scripts from anywhere else.</li>
-        </ul>
+        <p>It's a fair question, and you shouldn't have to take our word for it. Passwords here are made by code running in your browser and are never sent anywhere. There are no cookies, no ads, and no analytics or tracking scripts.</p>
+        <p>You can confirm it yourself in a few minutes, on a phone or a computer. See <a href="#check-it-yourself">Check it yourself</a> below.</p>
       </div>
     </details>
 
@@ -108,6 +103,44 @@
       </div>
     </details>
   </div>
+
+  <section class="prose check-yourself" id="check-it-yourself" aria-labelledby="check-heading">
+    <h2 id="check-heading">Check it yourself</h2>
+    <p>We say your password never leaves your device. Here's how to prove it, from the easiest check to the most thorough. You don't need to be technical for the first one.</p>
+
+    <h3>1. The airplane mode test (any phone or computer)</h3>
+    <ol>
+      <li>Open this site and generate a password, so your browser saves a copy of the site.</li>
+      <li>Turn on airplane mode, or turn off your Wi-Fi and unplug any network cable.</li>
+      <li>Reload the page and generate a few more passwords.</li>
+    </ol>
+    <p>It keeps working. A site that sent your password to a server couldn't, because there's no connection to send it over. The one exception is the breach check, which needs the internet to ask Have I Been Pwned (see below).</p>
+
+    <h3>2. Watch the network (computer)</h3>
+    <ol>
+      <li>Press <kbd>F12</kbd>, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> on Windows and <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on a Mac, to open your browser's developer tools.</li>
+      <li>Click the <strong>Network</strong> tab, then the clear button (a circle with a line through it) to empty the list.</li>
+      <li>Generate, copy, and change settings as much as you like.</li>
+    </ol>
+    <p>The list stays empty. Every request a page makes shows up here, so an empty list means nothing was sent.</p>
+
+    <h3>3. Read the rules your browser enforces (computer)</h3>
+    <ol>
+      <li>With the Network tab still open, reload the page.</li>
+      <li>Click the first row (the page itself) and find <strong>Response Headers</strong>.</li>
+      <li>Find <code>content-security-policy</code> and look at the part that starts <code>connect-src</code>.</li>
+    </ol>
+    <p>It lists only this site and <code>api.pwnedpasswords.com</code>. This is a rule your browser enforces, not a promise from us: if the page ever tried to send data anywhere else, your browser would block it and show an error in the Console tab.</p>
+
+    <h3>4. Read the code</h3>
+    <p>The site's code is open source on <a href="https://github.com/arcit-creator/mypasswordcreator">GitHub</a>. Our own code isn't minified, so what your browser runs (right-click the page and choose View page source) is the same code you can read there. You can also download it and run your own copy.</p>
+
+    <h3>What the breach check sends</h3>
+    <p>The <a href="/password-check">password check</a> page is the only place the site talks to anyone else. To see whether a password has leaked, your browser turns it into a SHA-1 hash and sends just the first 5 of its 40 characters to Have I Been Pwned. Hundreds of leaked passwords share those 5 characters, so they can't tell which one is yours, and the final comparison happens on your device. You'll see that one request in the Network tab, and only when you run the check.</p>
+
+    <h3>What these checks can't tell you</h3>
+    <p>They show what the site does today, while you're looking. Any website can change its code later, including this one. If that matters to you, <a href="/app">install the offline app</a> and use it without a connection, or run your own copy from GitHub.</p>
+  </section>
 
   <p class="small muted faq-source">Source: <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST Special Publication 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management</a>.</p>
 </div>

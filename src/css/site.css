@@ -119,6 +119,9 @@ code { background: var(--wash); padding: 0.1em 0.35em; border-radius: 4px; }
 .prose h3 { margin-top: 1.6em; }
 .prose ul, .prose ol { padding-left: 1.25em; margin: 0 0 1em; }
 .prose li { margin-bottom: 0.35em; }
+.check-yourself { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.check-yourself h2 { margin-top: 0.6em; }
+.check-yourself h3 { font-size: 1.05rem; }
 
 /* ---------- Header ---------- */
 
