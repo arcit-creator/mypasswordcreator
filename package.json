@@ -1,9 +1,9 @@
 {
   "name": "mypasswordcreator",
-  "version": "2.0.0",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
-  "description": "MyPasswordCreator.com — static site on Cloudflare Pages",
+  "description": "Free password, passphrase, Wi-Fi and PIN generator that runs entirely in your browser. Nothing is sent anywhere.",
   "license": "AGPL-3.0-or-later",
   "scripts": {
     "build": "node scripts/build.mjs",
